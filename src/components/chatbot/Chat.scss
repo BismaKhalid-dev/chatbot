@@ -1,0 +1,319 @@
+.chatgpt-clone {
+  display: flex;
+  height: 100vh;
+  font-family: "Inter", "Arial", sans-serif;
+
+  /* =========================
+     RIGHT CHAT AREA
+  ========================== */
+  .chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background:#9CC6DB ;
+    border-left: 1px solid #d1d5db;
+
+    &__header {
+      padding: 18px 25px;
+      background: #213448;
+      border-bottom: 1px solid #cfd8e3;
+      font-weight: 600;
+      color: white;
+      font-size: 16px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    &__messages {
+      flex: 1;
+      padding: 25px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    &__input {
+      display: flex;
+      padding: 15px 25px;
+      border-top: 1px solid #cfd8e3;
+      background: #213448;
+      color: white;
+
+      input {
+        flex: 1;
+        padding: 12px 18px;
+        border-radius: 25px;
+        border: 1px solid #c1c7d0;
+        outline: none;
+        font-size: 14px;
+        transition: all 0.3s ease;
+
+        &:focus {
+          border-color: #3b82f6;
+          box-shadow: 0 0 10px rgba(59,130,246,0.2);
+        }
+      }
+
+      button {
+        margin-left: 15px;
+        padding: 12px 25px;
+        border-radius: 25px;
+        border: none;
+        background: #547792;
+        color: #fff;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        box-shadow: 0 3px 8px rgba(59,130,246,0.3);
+
+        &:hover {
+          background: #2563eb;
+          transform: translateY(-1px);
+        }
+      }
+    }
+
+   .chat-message {
+  display: flex;
+  align-items: flex-start;
+  max-width: 65%;
+  padding: 12px 18px;
+  border-radius: 25px;
+  line-height: 1.5;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  transition: all 0.2s ease;
+  position: relative;
+
+  &__avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+  }
+
+  &__text {
+    word-break: break-word;
+  }
+
+  &--bot {
+    align-self: flex-start;
+    background: #ffffff;
+    border-top-left-radius: 0;
+    color: #1f2937;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    flex-direction: row;
+
+    .chat-message__avatar {
+      margin-right: 10px;
+      margin-left: 0;
+    }
+  }
+
+  &--user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #3b82f6, #60a5fa);
+    color: #fff;
+    border-top-right-radius: 0;
+    box-shadow: 0 2px 6px rgba(59,130,246,0.2);
+    flex-direction: row-reverse;
+
+    .chat-message__avatar {
+      margin-left: 10px;
+      margin-right: 0;
+    }
+  }
+
+  &.typing {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    span {
+      width: 8px;
+      height: 8px;
+      background: #6b7280;
+      border-radius: 50%;
+      animation: bounce 1.2s infinite;
+    }
+
+    span:nth-child(2) { animation-delay: 0.2s; }
+    span:nth-child(3) { animation-delay: 0.4s; }
+  }
+}
+
+
+    /* =========================
+       ROBOT IMAGE WHEN CHAT CLOSED
+    ========================== */
+   .chat-area__robot img {
+  width: auto;
+  height: 400px; // height increased
+  max-width: 80%;
+  object-fit: contain;
+  border-radius: 0; // ensure no border radius
+  box-shadow: none;  // ensure no shadow
+  animation: bounceRobot 1.5s infinite; // bounce animation
+}
+
+/* Bounce animation for robot image */
+@keyframes bounceRobot {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+  }
+}
+
+.search-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+
+  &__content {
+    width: min(100%, 420px);
+    box-sizing: border-box;
+    background: linear-gradient(180deg, #1b2a3a 0%, #213448 100%);
+    border-radius: 20px;
+    padding: 24px;
+    border: 1px solid rgba(156, 198, 219, 0.18);
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+
+    h3 {
+      margin: 0;
+      color: #f8fafc;
+      font-size: 20px;
+    }
+
+    button {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      color: #f8fafc;
+      cursor: pointer;
+      font-weight: 700;
+
+      &:hover {
+        background: rgba(255,255,255,0.2);
+      }
+    }
+  }
+
+  &__label {
+    display: block;
+    margin-bottom: 8px;
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  &__date-input {
+    width: 100%;
+    max-width: 100%;
+    display: block;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid rgba(156, 198, 219, 0.28);
+    border-radius: 14px;
+    font-size: 14px;
+    outline: none;
+    background: rgba(12, 20, 31, 0.72);
+    color: #f8fafc;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+
+    &::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      filter: invert(1) brightness(1.4);
+      opacity: 0.9;
+    }
+
+    &:focus {
+      border-color: #9cc6db;
+      background: rgba(15, 23, 42, 0.92);
+      box-shadow: 0 0 0 4px rgba(84,119,146,0.24);
+    }
+  }
+
+  &__hint {
+    margin: 14px 0 0;
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 22px;
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.2s ease, background 0.2s ease;
+
+      &:hover {
+        transform: translateY(-1px);
+      }
+
+      &:first-child {
+        background: rgba(255,255,255,0.12);
+        color: #f8fafc;
+      }
+
+      &:last-child {
+        background: #547792;
+        color: #fff;
+      }
+    }
+  }
+}
+
+/* Typing dots animation */
+@keyframes bounce {
+  0%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-6px); }
+}
+
+/* Fade-in for robot image */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .chatgpt-clone {
+    flex-direction: column;
+    .chat-area { width: 100%; }
+  }
+
+  .search-popup {
+    &__content {
+      padding: 20px;
+    }
+  }
+}

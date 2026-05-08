@@ -1,0 +1,155 @@
+.hero {
+  min-height: 100vh;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 30px 60px;
+  position: relative;
+  overflow-x: hidden;
+
+  &__logo {
+    position: absolute;
+    top: 30px;
+    left: 60px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  &__content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+    min-height: calc(100vh - 60px);
+  }
+
+  &__left {
+    max-width: 480px;
+
+    h1 {
+      font-size: 48px;
+      line-height: 1.2;
+      margin-bottom: 30px;
+    }
+  }
+
+  &__btn {
+    padding: 14px 36px;
+    background: #22c55e;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+
+    &:hover {
+      background: #16a34a;
+      transform: translateY(-2px);
+    }
+  }
+
+  &__right {
+    img {
+      height: 320px;
+      width: auto;
+      max-width: 100%;
+      animation: float 3s ease-in-out infinite;
+    }
+  }
+}
+
+/* =======================
+   FLOAT ANIMATION
+======================= */
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* =======================
+   TABLET (<= 1024px)
+======================= */
+@media (max-width: 1024px) {
+  .hero {
+    padding: 10px 15px;
+
+    &__content {
+      gap: 50px;
+    }
+
+    &__left h1 {
+      font-size: 40px;
+    }
+
+    &__right img {
+      height: 280px;
+    }
+  }
+}
+
+/* =======================
+   MOBILE (<= 768px)
+======================= */
+@media (max-width: 768px) {
+  .hero {
+    padding: 20px;
+    min-height: auto;
+    overflow-x: hidden;
+
+    &__logo {
+      left: 20px;
+      font-size: 20px;
+    }
+
+    &__content {
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      min-height: auto;
+      gap: 40px;
+      padding-top: 70px;
+      padding-bottom: 40px;
+    }
+
+    &__left {
+      max-width: 100%;
+
+      h1 {
+        font-size: 32px;
+      }
+    }
+
+    &__btn {
+      padding: 12px 30px;
+      font-size: 15px;
+    }
+
+    &__right img {
+      height: 220px;
+    }
+  }
+}
+
+/* =======================
+   SMALL MOBILE (<= 480px)
+======================= */
+@media (max-width: 480px) {
+  .hero {
+    height: 100vh;
+    &__left h1 {
+      font-size: 26px;
+    }
+
+    &__right img {
+      height: 180px;
+    }
+  }
+}
